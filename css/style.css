@@ -1,0 +1,92 @@
+/* Layout only: colours and visual details are added separately. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 295px 1fr;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-width: 0;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.settings,
+.rates {
+  display: grid;
+  gap: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+.field output {
+  justify-self: end;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 24px;
+}
+
+.chart {
+  min-width: 0;
+  min-height: 380px;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.card-value,
+.card-bar {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .app,
+  .results {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate the customers, leads and prospects needed to reach a revenue goal.">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="logo">Lead<span>Predictor</span></h1>
+
+      <form class="panel settings" id="settings">
+        <div class="field">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">$ US Dollar</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="campaign-start">Campaign Start</label>
+          <input type="date" id="campaign-start" value="2026-05-08">
+        </div>
+
+        <div class="field">
+          <label for="campaign-end">Campaign End</label>
+          <input type="date" id="campaign-end" value="2026-11-04">
+        </div>
+
+        <div class="field">
+          <label for="total-revenue">Total Revenue</label>
+          <input type="number" id="total-revenue" min="0" step="any" value="10000">
+        </div>
+
+        <div class="field">
+          <label for="order-value">Avg. Order Value</label>
+          <input type="number" id="order-value" min="1" step="any" value="1000">
+        </div>
+      </form>
+    </aside>
+
+    <main class="content">
+      <section class="panel results" aria-label="Results">
+        <div class="chart" id="chart"></div>
+
+        <div class="cards">
+          <article class="card card-prospects">
+            <h2>Prospects</h2>
+            <span class="card-percent" id="prospects-percent">0%</span>
+            <strong class="card-value" id="prospects-value">0</strong>
+            <div class="card-bar"><div class="card-bar-fill" id="prospects-bar"></div></div>
+          </article>
+
+          <article class="card card-leads">
+            <h2>Leads</h2>
+            <span class="card-percent" id="leads-percent">0%</span>
+            <strong class="card-value" id="leads-value">0</strong>
+            <div class="card-bar"><div class="card-bar-fill" id="leads-bar"></div></div>
+          </article>
+
+          <article class="card card-customers">
+            <h2>Customers</h2>
+            <span class="card-percent" id="customers-percent">0%</span>
+            <strong class="card-value" id="customers-value">0</strong>
+            <div class="card-bar"><div class="card-bar-fill" id="customers-bar"></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rates" aria-label="Response rates">
+        <div class="field">
+          <label for="lead-rate">Lead Response Rate</label>
+          <input type="range" id="lead-rate" min="1" max="100" step="1" value="40">
+          <output id="lead-rate-value" for="lead-rate">40.00%</output>
+        </div>
+
+        <div class="field">
+          <label for="prospect-rate">Prospect Response Rate</label>
+          <input type="range" id="prospect-rate" min="1" max="100" step="1" value="20">
+          <output id="prospect-rate-value" for="prospect-rate">20.00%</output>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
