@@ -66,19 +66,19 @@ function showChartMessage(container, message) {
 
 function drawAxis(svg, max, scale) {
   const bottom = CHART.height - CHART.bottom;
-  const format = new Intl.NumberFormat("en-US", { notation: "compact" });
+  const format = new Intl.NumberFormat(translate("locale"), { notation: "compact" });
 
   for (let tick = 0; tick <= max; tick += getTickStep(max)) {
     const x = CHART.left + tick * scale;
     svg.append(
       createSvg("line", { x1: x, x2: x, y1: CHART.top, y2: bottom + 5, class: "chart-grid" }),
-      createSvg("text", { x, y: bottom + 18, "text-anchor": "middle" }, `${format.format(tick)} people`)
+      createSvg("text", { x, y: bottom + 18, "text-anchor": "middle" }, `${format.format(tick)} ${translate("people")}`)
     );
   }
 
   const middle = (CHART.top + bottom) / 2;
   svg.append(
-    createSvg("text", { x: 12, y: middle, "text-anchor": "middle", transform: `rotate(-90 12 ${middle})` }, "Months")
+    createSvg("text", { x: 12, y: middle, "text-anchor": "middle", transform: `rotate(-90 12 ${middle})` }, translate("months"))
   );
 }
 
@@ -115,10 +115,10 @@ function addTooltip(container, group, item, tooltip) {
     const area = container.getBoundingClientRect();
 
     tooltip.textContent = [
-      `Month #${item.month}`,
-      `Prospects: ${Math.round(item.prospects)}`,
-      `Leads: ${Math.round(item.leads)}`,
-      `Customers: ${Math.round(item.customers)}`,
+      `${translate("month")} #${item.month}`,
+      `${translate("prospects")}: ${Math.round(item.prospects)}`,
+      `${translate("leads")}: ${Math.round(item.leads)}`,
+      `${translate("customers")}: ${Math.round(item.customers)}`,
     ].join("\n");
     tooltip.hidden = false;
 
@@ -135,22 +135,22 @@ function addTooltip(container, group, item, tooltip) {
 
 function drawChart(container, funnel, months) {
   if (months === 0) {
-    showChartMessage(container, "Choose an end date that is after the start date.");
+    showChartMessage(container, translate("invalidDates"));
     return;
   }
   if (months > MAX_MONTHS) {
-    showChartMessage(container, "Choose a campaign of 10 years or less.");
+    showChartMessage(container, translate("campaignTooLong"));
     return;
   }
   if (funnel.prospects === 0) {
-    showChartMessage(container, "Enter a revenue and an order value above 0.");
+    showChartMessage(container, translate("missingAmounts"));
     return;
   }
 
   const svg = createSvg("svg", {
     viewBox: `0 0 ${CHART.width} ${CHART.height}`,
     role: "img",
-    "aria-label": `Forecast for ${months} months`,
+    "aria-label": `${translate("chartLabel")}: ${months}`,
   });
   const tooltip = document.createElement("div");
   tooltip.className = "chart-tooltip";
