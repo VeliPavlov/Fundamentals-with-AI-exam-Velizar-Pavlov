@@ -279,6 +279,61 @@ input[type="range"]::-moz-range-thumb {
   transition: width 0.3s ease;
 }
 
+/* ---------- Chart ---------- */
+.chart {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+}
+
+.chart text {
+  font-size: 10px;
+  fill: var(--text);
+}
+
+.chart-grid {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.chart-month:hover {
+  filter: brightness(1.12);
+}
+
+.bar-prospects {
+  fill: var(--prospects);
+}
+
+.bar-leads {
+  fill: var(--leads);
+}
+
+.bar-customers {
+  fill: var(--customers);
+}
+
+.chart-tooltip {
+  position: absolute;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: pre;
+  color: #ffffff;
+  background: var(--prospects);
+  border: 1px solid #cbd5e0;
+  pointer-events: none;
+}
+
+.chart-message {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .app,

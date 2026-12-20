@@ -1,10 +1,13 @@
-// Connects the form and sliders to the result cards.
+// Connects the form and sliders to the result cards and the chart.
 
 const settingsForm = document.getElementById("settings");
 const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("order-value");
 const leadRateInput = document.getElementById("lead-rate");
 const prospectRateInput = document.getElementById("prospect-rate");
+const startInput = document.getElementById("campaign-start");
+const endInput = document.getElementById("campaign-end");
+const chartContainer = document.getElementById("chart");
 
 function updateSlider(slider) {
   const output = document.getElementById(slider.id + "-value");
@@ -41,6 +44,8 @@ function update() {
   for (const name of ["prospects", "leads", "customers"]) {
     updateCard(name, funnel[name], percentages[name]);
   }
+
+  drawChart(chartContainer, funnel, countMonths(startInput.value, endInput.value));
 }
 
 // Pressing Enter in a field should not reload the page.
