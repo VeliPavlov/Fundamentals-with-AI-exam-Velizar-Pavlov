@@ -53,6 +53,19 @@ function update() {
   drawChart(chartContainer, funnel, countMonths(startInput.value, endInput.value));
 }
 
+// Restores the starting values but keeps the chosen language.
+function resetCalculator() {
+  const language = languageSelect.value;
+
+  settingsForm.reset();
+  languageSelect.value = language;
+  leadRateInput.value = leadRateInput.defaultValue;
+  prospectRateInput.value = prospectRateInput.defaultValue;
+  update();
+}
+
+document.getElementById("reset-button").addEventListener("click", resetCalculator);
+
 // Pressing Enter in a field should not reload the page.
 settingsForm.addEventListener("submit", (event) => event.preventDefault());
 
