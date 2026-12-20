@@ -194,21 +194,6 @@ body {
   padding-left: 34px;
 }
 
-.reset-button {
-  height: 44px;
-  font: inherit;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--track);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.reset-button:hover {
-  background: var(--prospects);
-}
-
 /* ---------- Sliders ---------- */
 input[type="range"] {
   height: 14px;

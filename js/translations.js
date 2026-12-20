@@ -4,7 +4,6 @@ const TRANSLATIONS = {
   en: {
     locale: "en-US",
     language: "Language",
-    reset: "Reset",
     currency: "Currency",
     usd: "US Dollar",
     eur: "Euro",
@@ -29,7 +28,6 @@ const TRANSLATIONS = {
   bg: {
     locale: "bg-BG",
     language: "Език",
-    reset: "Нулиране",
     currency: "Валута",
     usd: "Щатски долар",
     eur: "Евро",
