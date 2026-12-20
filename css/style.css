@@ -1,4 +1,20 @@
-/* Layout only: colours and visual details are added separately. */
+/* ---------- Colours ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #1b2537;
+  --bg-dark: #141b2b;
+  --panel: rgba(45, 55, 72, 0.45);
+  --field: #2a3647;
+  --border: #46546a;
+  --text: #e2e8f0;
+  --muted: #8592a6;
+  --prospects: #667080;
+  --leads: #838b9d;
+  --customers: #b8bfce;
+  --track: #4a5568;
+}
+
+/* ---------- Layout ---------- */
 *,
 *::before,
 *::after {
@@ -68,7 +84,7 @@ body {
 
 .card {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 8px;
   padding: 16px;
@@ -84,6 +100,186 @@ body {
   grid-column: 1 / -1;
 }
 
+/* ---------- Theme ---------- */
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-dark), var(--bg) 50%, var(--bg-dark)) fixed;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: rgba(45, 55, 72, 0.4);
+}
+
+.icon svg {
+  width: 18px;
+  fill: #ffffff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #5f7189;
+}
+
+.logo-text span {
+  font-weight: 400;
+  color: #cbd5e0;
+}
+
+.logo .icon {
+  width: 36px;
+  height: 36px;
+  background: #cbd5e0;
+}
+
+.logo .icon svg {
+  width: 26px;
+  fill: #4a5d78;
+}
+
+/* ---------- Form fields ---------- */
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e0;
+}
+
+.field select,
+.field input:not([type="range"]) {
+  height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field select:focus-visible,
+.field input:focus-visible {
+  outline: 2px solid var(--customers);
+  outline-offset: 2px;
+}
+
+.money {
+  position: relative;
+}
+
+.money-symbol {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.field .money input {
+  padding-left: 34px;
+}
+
+/* ---------- Sliders ---------- */
+input[type="range"] {
+  height: 14px;
+  margin: 8px 0;
+  appearance: none;
+  border-radius: 7px;
+  background: linear-gradient(
+    to right,
+    var(--customers) var(--fill, 50%),
+    var(--track) var(--fill, 50%)
+  );
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border: 4px solid var(--customers);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--customers);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.field output {
+  font-size: 0.9rem;
+}
+
+/* ---------- Result cards ---------- */
+.card {
+  border-radius: 8px;
+}
+
+.card-prospects {
+  background: var(--prospects);
+}
+
+.card-leads {
+  background: var(--leads);
+}
+
+.card-customers {
+  background: var(--customers);
+}
+
+.card h2 {
+  font-weight: 600;
+  color: #111827;
+}
+
+.card-percent {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.card-value {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.card-bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--track);
+}
+
+.card-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .app,
   .results {
