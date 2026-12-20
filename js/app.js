@@ -1,6 +1,8 @@
 // Connects the form and sliders to the result cards and the chart.
 
 const settingsForm = document.getElementById("settings");
+const languageSelect = document.getElementById("language");
+const currencySelect = document.getElementById("currency");
 const revenueInput = document.getElementById("total-revenue");
 const orderValueInput = document.getElementById("order-value");
 const leadRateInput = document.getElementById("lead-rate");
@@ -21,12 +23,15 @@ function updateCard(name, people, percent) {
   const percentLabel = document.getElementById(name + "-percent");
   const bar = document.getElementById(name + "-bar");
 
-  value.textContent = Math.round(people).toLocaleString("en-US");
+  value.textContent = Math.round(people).toLocaleString(translate("locale"));
   percentLabel.textContent = Math.round(percent) + "%";
   bar.style.width = percent + "%";
 }
 
 function update() {
+  setLanguage(languageSelect.value);
+  setCurrency(currencySelect.value);
+
   const leadRate = Number(leadRateInput.value);
   const prospectRate = Number(prospectRateInput.value);
 
